@@ -27,9 +27,10 @@ import { AnimatedCounter } from './AnimatedCounter';
 
 const dynamicHeadlines = [
   "High-Conversion BigCommerce Storefronts",
+  "Multi-Tenant SaaS & Secure API Integrations",
   "Global Retail Stores across 🇨🇦 & 🇦🇺",
   "Next.js & Catalyst Headless Architecture (Nova)",
-  "AI Vibe-Coded Prototypes & Rapid Workflows"
+  "AI-Assisted Engineering & Agentic Workflows"
 ];
 
 export const Hero = () => {
@@ -198,7 +199,7 @@ export const Hero = () => {
               <div className="inline-flex items-center gap-2 p-2.5 px-3.5 rounded-xl bg-gray-900/90 border border-gray-800 text-xs text-gray-300 mb-8 backdrop-blur-sm shadow-md">
                 <Sparkles className="w-4 h-4 text-portfolio-accent shrink-0" />
                 <span>
-                  <strong>Latest Launches:</strong> Live Canadian store (<a href="https://letstalkflowers.ca/" target="_blank" rel="noopener noreferrer" className="underline text-purple-300 hover:text-white font-medium">Let's Talk Flowers</a>) + Vercel deployment (<a href="https://nova-ecommerce-pofqlbegt-projects-9356.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline text-purple-300 hover:text-white font-medium">Nova E-Commerce</a>).
+                  <strong>Latest Launches:</strong> <a href="https://toby-yotpo-api.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline text-purple-300 hover:text-white font-medium">Rewards Connector</a> (Yotpo × Rebillia), <a href="https://letstalkflowers.ca/" target="_blank" rel="noopener noreferrer" className="underline text-purple-300 hover:text-white font-medium">Let's Talk Flowers</a> (Canada), and <a href="https://nova-ecommerce-pofqlbegt-projects-9356.vercel.app/" target="_blank" rel="noopener noreferrer" className="underline text-purple-300 hover:text-white font-medium">Nova E-Commerce</a>.
                 </span>
               </div>
             </div>
@@ -248,9 +249,9 @@ export const Hero = () => {
 
               <div className="p-3.5 rounded-xl bg-gray-900/50 border border-gray-800/60 backdrop-blur-sm text-left hover:border-portfolio-accent/50 transition-colors">
                 <div className="text-2xl font-bold text-white tracking-tight">
-                  <AnimatedCounter to={7} suffix="+" />
+                  <AnimatedCounter to={8} suffix="+" />
                 </div>
-                <div className="text-xs text-gray-400">Global Stores (🇨🇦, 🇦🇺, 🇺🇸)</div>
+                <div className="text-xs text-gray-400">Live Stores & SaaS Apps</div>
               </div>
 
               <div className="p-3.5 rounded-xl bg-gray-900/50 border border-gray-800/60 backdrop-blur-sm text-left hover:border-portfolio-accent/50 transition-colors">
@@ -299,10 +300,10 @@ export const Hero = () => {
                 <span className="text-[11px] font-bold text-blue-300">🇨🇦 🇦🇺 Global Clients</span>
               </div>
 
-              {/* Badge 4: AI Vibe Coding (Bottom-Right) */}
+              {/* Badge 4: AI Certified (Bottom-Right) */}
               <div className="floating-badge-4 absolute -bottom-2 -right-4 sm:-right-6 bg-gray-900/90 border border-purple-500/40 rounded-xl px-3 py-1.5 shadow-xl backdrop-blur-md flex items-center gap-1.5 z-20 hover:scale-110 transition-transform">
                 <Bot className="w-3.5 h-3.5 text-purple-400" />
-                <span className="text-[11px] font-bold text-purple-300">⚡ AI Vibe Coding</span>
+                <span className="text-[11px] font-bold text-purple-300">⚡ AI Certified • Claude Code</span>
               </div>
             </div>
 

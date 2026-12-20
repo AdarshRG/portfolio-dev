@@ -10,8 +10,9 @@ import {
   Sparkles, 
   Copy, 
   Check, 
-  MessageSquare, 
-  ExternalLink 
+  MessageSquare,
+  MessageCircle,
+  ExternalLink
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -205,18 +206,36 @@ export const Contact = () => {
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Phone</h4>
-                    <a href="tel:+918547855799" className="text-sm font-semibold text-gray-900 hover:text-portfolio-accent block">
-                      +91 8547855799
-                    </a>
-                    <a href="tel:+918848141147" className="text-xs text-gray-600 hover:text-portfolio-accent block">
-                      +91 8848141147
-                    </a>
+                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Phone</h4>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <a href="tel:+918848141147" className="text-sm font-semibold text-gray-900 hover:text-portfolio-accent">
+                        +91 8848141147
+                      </a>
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-portfolio-accent/10 text-portfolio-primary">
+                        Primary · Call
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                      <a href="tel:+918547855799" className="text-xs text-gray-600 hover:text-portfolio-accent">
+                        +91 8547855799
+                      </a>
+                      <a
+                        href="https://wa.me/918547855799"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-colors"
+                        title="Chat on WhatsApp"
+                      >
+                        <MessageCircle size={10} />
+                        WhatsApp
+                      </a>
+                      <span className="text-[10px] text-gray-400">Secondary</span>
+                    </div>
                   </div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => copyToClipboard('+918547855799', 'Phone number')}
+                  onClick={() => copyToClipboard('+918848141147', 'Primary phone number')}
                   className="p-1.5 rounded-lg text-gray-400 hover:text-portfolio-accent hover:bg-white transition-colors"
                   title="Copy Primary Phone"
                   aria-label="Copy primary phone number"
@@ -232,11 +251,16 @@ export const Contact = () => {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider">Email</h4>
-                    <a href="mailto:rg.adarsh1@gmail.com" className="text-sm font-semibold text-gray-900 hover:text-portfolio-accent block break-all">
-                      rg.adarsh1@gmail.com
-                    </a>
-                    <a href="mailto:adarshrg1998@gmail.com" className="text-xs text-gray-600 hover:text-portfolio-accent block break-all">
+                    <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Email</h4>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <a href="mailto:rg.adarsh1@gmail.com" className="text-sm font-semibold text-gray-900 hover:text-portfolio-accent break-all">
+                        rg.adarsh1@gmail.com
+                      </a>
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-portfolio-accent/10 text-portfolio-primary">
+                        Primary
+                      </span>
+                    </div>
+                    <a href="mailto:adarshrg1998@gmail.com" className="text-xs text-gray-600 hover:text-portfolio-accent block break-all mt-1">
                       adarshrg1998@gmail.com
                     </a>
                   </div>

@@ -1,19 +1,20 @@
 import { motion } from 'framer-motion';
-import { 
-  Code, 
-  Database, 
-  Layout, 
-  Laptop, 
-  Palette, 
-  Sparkles, 
-  Rocket, 
-  CheckCircle, 
-  BookOpen, 
-  Flame, 
-  Bot, 
+import {
+  Code,
+  Database,
+  Layout,
+  Laptop,
+  Palette,
+  Sparkles,
+  Rocket,
+  CheckCircle,
+  BookOpen,
+  Flame,
+  Bot,
   Cpu,
   Cloud,
-  Globe2
+  Globe2,
+  ShieldCheck
 } from 'lucide-react';
 import Globe from './Globe';
 import {
@@ -31,12 +32,13 @@ interface SkillItem {
   isCore?: boolean;
   isAI?: boolean;
   isCloud?: boolean;
+  isCertified?: boolean;
 }
 
 interface SkillCategory {
   title: string;
   badge: string;
-  badgeVariant: 'core' | 'developing' | 'ai' | 'fullstack' | 'tools';
+  badgeVariant: 'core' | 'security' | 'developing' | 'ai' | 'fullstack' | 'tools';
   icon: React.ReactNode;
   description: string;
   skills: SkillItem[];
@@ -55,6 +57,9 @@ const skillCategories: SkillCategory[] = [
       { name: 'JavaScript', isCore: true },
       { name: 'TypeScript', isCore: true },
       { name: 'Graph QL', isCore: true },
+      { name: 'BigCommerce Customers v3 API', isCore: true },
+      { name: 'Script Manager & iframe Apps', isCore: true },
+      { name: 'Yotpo Loyalty & Rebillia', isCore: true },
       { name: 'HTML', isCore: true },
       { name: 'CSS', isCore: true },
       { name: 'SEO', isCore: true },
@@ -62,6 +67,42 @@ const skillCategories: SkillCategory[] = [
       { name: 'Cross-Browser Compatibility', isCore: true },
       { name: 'Testing', isCore: true },
       { name: 'Multi-Currency & Tax Localization', isCore: true },
+    ]
+  },
+  {
+    title: 'Multi-Tenant Integrations, Auth & Security',
+    badge: '🛡️ Applied in Production',
+    badgeVariant: 'security',
+    icon: <ShieldCheck className="w-5 h-5 text-emerald-400" />,
+    description: 'Hands-on backend and security architecture gained shipping the Rewards Connector multi-tenant BigCommerce × Yotpo Loyalty & Rebillia app.',
+    skills: [
+      { name: 'PostgreSQL State Machines', isCore: true },
+      { name: 'Idempotency-Key Transfers', isCore: true },
+      { name: 'Supabase Auth', isCore: true },
+      { name: 'AES-256-GCM Token Encryption', isCore: true },
+      { name: 'HMAC Current Customer JWT', isCore: true },
+      { name: 'CSP frame-ancestors & HSTS', isCore: true },
+      { name: 'X-Frame-Options & Origin Checks', isCore: true },
+      { name: 'HTTP 423 Retries & AbortSignal', isCore: true },
+      { name: 'postMessage iframe Bridge', isCore: true },
+    ]
+  },
+  {
+    title: 'AI Engineering, Agents & Modern Tooling',
+    badge: '✓ Certified (Anthropic, OpenAI, Microsoft)',
+    badgeVariant: 'ai',
+    icon: <Bot className="w-5 h-5 text-indigo-400" />,
+    description: 'Backed by 2026 credentials from Anthropic, OpenAI, and Microsoft — applying AI-assisted coding, agentic workflows, and generative AI app patterns.',
+    skills: [
+      { name: 'Claude Code (Anthropic)', isAI: true, isCertified: true },
+      { name: 'AI Fluency Framework (Anthropic)', isAI: true, isCertified: true },
+      { name: 'Agents & Workflows (OpenAI)', isAI: true, isCertified: true },
+      { name: 'Microsoft Foundry GenAI Apps', isAI: true, isCertified: true },
+      { name: 'AI-Assisted Dev Tools', isDeveloping: true, isAI: true },
+      { name: 'Vibe Coding & Rapid Prototyping', isDeveloping: true, isAI: true },
+      { name: 'AI Prompt Engineering', isAI: true, isCertified: true },
+      { name: 'LLM API Integrations', isDeveloping: true, isAI: true },
+      { name: 'GitHub Copilot Workflows', isDeveloping: true, isAI: true },
     ]
   },
   {
@@ -78,21 +119,6 @@ const skillCategories: SkillCategory[] = [
       { name: 'AWS Cloud Basics (S3, CloudFront)', isDeveloping: true, isCloud: true },
       { name: 'React Server Components', isDeveloping: true },
       { name: 'Modern Tailwind CSS', isDeveloping: true },
-    ]
-  },
-  {
-    title: 'AI-Augmented Engineering & Modern Tooling',
-    badge: '⚡ Practitioner & Rapid Prototyping',
-    badgeVariant: 'ai',
-    icon: <Bot className="w-5 h-5 text-indigo-400" />,
-    description: 'Practical adoption of AI tools to accelerate development velocity, prototype rapidly ("vibe coding"), and explore intelligent features.',
-    skills: [
-      { name: 'AI-Assisted Dev Tools', isDeveloping: true, isAI: true },
-      { name: 'Vibe Coding & Rapid Prototyping', isDeveloping: true, isAI: true },
-      { name: 'AI Prompt Engineering', isDeveloping: true, isAI: true },
-      { name: 'LLM API Integrations', isDeveloping: true, isAI: true },
-      { name: 'AI Product Recommendations (Concepts)', isDeveloping: true, isAI: true },
-      { name: 'GitHub Copilot Workflows', isDeveloping: true, isAI: true },
     ]
   },
   {
@@ -191,6 +217,7 @@ export const Skills = () => {
           >
             {skillCategories.map((category, index) => {
               const isHighlight = category.badgeVariant === 'core';
+              const isSecurity = category.badgeVariant === 'security';
               const isDeveloping = category.badgeVariant === 'developing';
               const isAI = category.badgeVariant === 'ai';
 
@@ -201,6 +228,8 @@ export const Skills = () => {
                   className={`rounded-xl p-6 transition-all duration-300 backdrop-blur-md border ${
                     isHighlight
                       ? 'bg-gradient-to-r from-gray-900 to-purple-950/40 border-purple-500/40 shadow-lg shadow-purple-950/20'
+                      : isSecurity
+                      ? 'bg-gradient-to-r from-gray-900 to-emerald-950/35 border-emerald-500/40 shadow-lg shadow-emerald-950/20'
                       : isDeveloping
                       ? 'bg-gradient-to-r from-gray-900 to-blue-950/40 border-blue-500/40 shadow-lg shadow-blue-950/20'
                       : isAI
@@ -222,6 +251,8 @@ export const Skills = () => {
                       className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
                         isHighlight
                           ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                          : isSecurity
+                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
                           : isDeveloping
                           ? 'bg-purple-500/10 text-purple-300 border-purple-500/30 animate-pulse'
                           : isAI
@@ -242,28 +273,39 @@ export const Skills = () => {
                       {category.skills.map((skill, i) => (
                         <Tooltip key={i}>
                           <TooltipTrigger asChild>
-                            <span 
+                            <span
                               className={`cursor-default px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 border ${
-                                skill.isDeveloping
+                                skill.isCertified
+                                  ? 'bg-indigo-950/70 text-indigo-100 border-indigo-400/50 hover:bg-indigo-900/70 hover:scale-105'
+                                  : skill.isDeveloping
                                   ? 'bg-purple-950/60 text-purple-200 border-purple-500/40 hover:bg-purple-900/60 hover:scale-105'
+                                  : isSecurity
+                                  ? 'bg-emerald-950/50 text-emerald-200 border-emerald-500/35 hover:bg-emerald-900/50 hover:scale-105'
                                   : isHighlight
                                   ? 'bg-gray-800 text-gray-200 border-gray-700 hover:border-portfolio-accent hover:text-white hover:scale-105'
                                   : 'bg-gray-800/80 text-gray-300 border-gray-700/80 hover:text-white hover:scale-105'
                               }`}
                             >
                               {skill.name}
-                              {skill.isDeveloping && (
+                              {skill.isCertified && (
+                                <span className="ml-1.5 text-[10px] text-emerald-300 font-semibold">• Certified</span>
+                              )}
+                              {skill.isDeveloping && !skill.isCertified && (
                                 <span className="ml-1.5 text-[10px] text-purple-400 font-semibold">• Developing</span>
                               )}
-                              {skill.isAI && (
+                              {skill.isAI && !skill.isCertified && (
                                 <span className="ml-1.5 text-[10px] text-indigo-300 font-semibold">• AI Workflow</span>
                               )}
                             </span>
                           </TooltipTrigger>
                           <TooltipContent className="bg-gray-800 text-white border-gray-700 text-xs">
                             <p>
-                              {skill.isDeveloping
+                              {skill.isCertified
+                                ? `${skill.name} — Verified 2026 certification & hands-on practice`
+                                : skill.isDeveloping
                                 ? `${skill.name} — Actively learning through course projects & modern experimentation`
+                                : isSecurity
+                                ? `${skill.name} — Applied in production (Rewards Connector app)`
                                 : `${skill.name} — Production experience`}
                             </p>
                           </TooltipContent>
@@ -301,7 +343,7 @@ export const Skills = () => {
                 <span>Interview Quick Take: Future-Proof Alignment</span>
               </div>
               <p className="text-xs text-gray-300 leading-relaxed">
-                "I bring 4 years of proven BigCommerce development experience building international stores. Rather than claiming full mastery of bleeding-edge tools, I am transparent: I am actively learning <strong>Catalyst</strong>, <strong>Next.js</strong>, and <strong>AI workflows</strong> so I can bridge traditional Stencil stores with modern headless architectures."
+                "I bring 4 years of proven BigCommerce development experience building international stores — plus a production multi-tenant integration (<strong>Rewards Connector</strong>) using <strong>Supabase Auth, PostgreSQL idempotency, AES-256-GCM, and JWT verification</strong>. Paired with 2026 AI certifications from <strong>Anthropic, OpenAI, and Microsoft</strong>, I bridge Stencil storefronts with secure API integrations, headless Catalyst/Next.js, and modern AI workflows."
               </p>
             </div>
           </div>
@@ -361,6 +403,14 @@ export const Skills = () => {
                 <div className="flex items-start gap-2 bg-purple-900/40 border border-purple-300/30 p-3 rounded-lg backdrop-blur-sm">
                   <Rocket className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                   <span>Advanced coursework in BigCommerce Catalyst & Next.js Headless Commerce</span>
+                </div>
+                <div className="flex items-start gap-2 bg-purple-900/40 border border-purple-300/30 p-3 rounded-lg backdrop-blur-sm">
+                  <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0 mt-0.5" />
+                  <span>Built Rewards Connector: multi-tenant BigCommerce × Yotpo Loyalty & Rebillia app with AES-256-GCM, HMAC JWT checks, and PostgreSQL idempotency</span>
+                </div>
+                <div className="flex items-start gap-2 bg-purple-900/40 border border-purple-300/30 p-3 rounded-lg backdrop-blur-sm">
+                  <Bot className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+                  <span>Earned 4 AI certifications (2026) from Anthropic (Claude Code, AI Fluency), OpenAI (Agents & Workflows), and Microsoft (Foundry GenAI)</span>
                 </div>
                 <div className="flex items-start gap-2 bg-purple-900/40 border border-purple-300/30 p-3 rounded-lg backdrop-blur-sm">
                   <Sparkles className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />

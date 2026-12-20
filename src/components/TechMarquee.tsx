@@ -30,6 +30,9 @@ const marqueeItems: MarqueeItem[] = [
   { label: 'React & TypeScript Ecosystem', category: 'fullstack', icon: <Code2 className="w-3.5 h-3.5 text-blue-400" /> },
   { label: 'Full-Stack MERN Architecture', category: 'fullstack', icon: <Database className="w-3.5 h-3.5 text-emerald-400" /> },
   { label: 'Core Web Vitals & Technical SEO', category: 'bigcommerce', icon: <Sparkles className="w-3.5 h-3.5 text-amber-400" /> },
+  { label: 'Rewards Connector (Yotpo × Rebillia)', category: 'bigcommerce', icon: <Layers className="w-3.5 h-3.5 text-emerald-400" /> },
+  { label: 'AES-256-GCM • JWT • PostgreSQL', category: 'cloud', icon: <Cloud className="w-3.5 h-3.5 text-sky-400" /> },
+  { label: 'Anthropic • OpenAI • Microsoft AI Certified', category: 'ai', icon: <Bot className="w-3.5 h-3.5 text-indigo-400" /> },
   { label: 'AWS Cloud Fundamentals (S3, CloudFront)', category: 'cloud', icon: <Cloud className="w-3.5 h-3.5 text-amber-300" /> },
 ];
 

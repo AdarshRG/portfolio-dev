@@ -12,7 +12,12 @@ import {
   Check,
   Globe,
   MapPin,
-  Cloud
+  Cloud,
+  ShieldCheck,
+  Database,
+  ArrowLeftRight,
+  Lock,
+  Cpu
 } from 'lucide-react';
 import { cn, getAssetPath } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -25,25 +30,140 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 
+export interface ProjectSection {
+  title: string;
+  items: string[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   description: string;
   longDescription?: string;
-  image: string;
+  image?: string;
   tags: string[];
   category: 'bigcommerce' | 'catalyst-nextjs' | 'fullstack-ai';
   status: 'Production Live' | 'Learning & Developing' | 'Full-Stack Project';
   region?: string;
+  imagePosition?: string;
   isDeveloping?: boolean;
+  featured?: boolean;
+  liveLabel?: string;
   highlights?: string[];
+  architectureSections?: ProjectSection[];
   links: {
     github: string;
     live: string;
   };
 }
 
+const IntegrationPreview = ({ compact = false }: { compact?: boolean }) => (
+  <div className={`w-full h-full bg-gradient-to-br from-slate-950 via-indigo-950 to-purple-950 text-white flex flex-col justify-center relative overflow-hidden ${compact ? 'px-3 pt-12 pb-14' : 'p-6'}`}>
+    {/* Subtle grid pattern */}
+    <div
+      className="absolute inset-0 opacity-20 pointer-events-none"
+      style={{
+        backgroundImage:
+          'linear-gradient(to right, rgba(148,163,184,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.2) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
+      }}
+    />
+    <div className="absolute -top-10 -right-10 w-36 h-36 bg-purple-500/25 rounded-full blur-2xl pointer-events-none" />
+    <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-cyan-500/20 rounded-full blur-2xl pointer-events-none" />
+
+    <div className={`relative z-10 flex flex-col ${compact ? 'gap-2' : 'gap-4'}`}>
+      {/* Flow Row */}
+      <div className="grid grid-cols-3 items-center gap-2 text-center">
+        <div className="rounded-lg bg-white/10 border border-white/15 backdrop-blur-sm px-2 py-2">
+          <Globe className={`${compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} mx-auto text-sky-300 mb-1`} />
+          <div className={`${compact ? 'text-[9px]' : 'text-[11px]'} font-semibold leading-tight`}>/account.php</div>
+          <div className={`${compact ? 'text-[8px]' : 'text-[10px]'} text-slate-300`}>iframe + Script Mgr</div>
+        </div>
+
+        <div className="rounded-lg bg-purple-500/25 border border-purple-400/40 backdrop-blur-sm px-2 py-2 shadow-lg">
+          <ShieldCheck className={`${compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} mx-auto text-emerald-300 mb-1`} />
+          <div className={`${compact ? 'text-[9px]' : 'text-[11px]'} font-semibold leading-tight`}>Vercel App</div>
+          <div className={`${compact ? 'text-[8px]' : 'text-[10px]'} text-purple-200`}>JWT + AES-256-GCM</div>
+        </div>
+
+        <div className="rounded-lg bg-white/10 border border-white/15 backdrop-blur-sm px-2 py-2">
+          <Database className={`${compact ? 'w-3.5 h-3.5' : 'w-4 h-4'} mx-auto text-amber-300 mb-1`} />
+          <div className={`${compact ? 'text-[9px]' : 'text-[11px]'} font-semibold leading-tight`}>PostgreSQL</div>
+          <div className={`${compact ? 'text-[8px]' : 'text-[10px]'} text-slate-300`}>Idempotency Ledger</div>
+        </div>
+      </div>
+
+      {/* Connected Providers Row */}
+      <div className="flex items-center justify-center gap-1.5 flex-wrap">
+        <span className={`inline-flex items-center gap-1 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-200 ${compact ? 'px-2 py-0.5 text-[8.5px]' : 'px-2.5 py-1 text-[10px]'} font-medium`}>
+          <ArrowLeftRight className="w-2.5 h-2.5 text-purple-400" /> Yotpo Loyalty
+        </span>
+        <span className={`inline-flex items-center gap-1 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-200 ${compact ? 'px-2 py-0.5 text-[8.5px]' : 'px-2.5 py-1 text-[10px]'} font-medium`}>
+          <Cpu className="w-2.5 h-2.5 text-cyan-400" /> BC Store Credit v3
+        </span>
+        <span className={`inline-flex items-center gap-1 rounded-full bg-slate-900/80 border border-slate-700/80 text-slate-200 ${compact ? 'px-2 py-0.5 text-[8.5px]' : 'px-2.5 py-1 text-[10px]'} font-medium`}>
+          <Lock className="w-2.5 h-2.5 text-emerald-400" /> Rebillia Credits
+        </span>
+      </div>
+    </div>
+  </div>
+);
+
 const projectsData: ProjectItem[] = [
+  // 0. Multi-Tenant BigCommerce × Yotpo Loyalty & Credit Integration - FLAGSHIP APP
+  {
+    id: 'bigcommerce-yotpo-credit-app',
+    title: 'Rewards Connector — BigCommerce × Yotpo Loyalty',
+    description: 'Multi-tenant e-commerce integration connecting Yotpo Loyalty, BigCommerce Store Credit, and Rebillia with a live point-to-dollar ($) redemption UI embedded in /account.php (zero Stencil theme edits).',
+    longDescription: 'Built and deployed a production multi-tenant e-commerce integration enabling BigCommerce merchants to securely connect Yotpo Loyalty, BigCommerce Store Credit, and Rebillia accounts. Renders a live point-to-dollar ($) redemption experience directly inside the storefront /account.php page via an app-hosted iframe (postMessage + Script Manager), requiring zero Stencil theme edits.',
+    image: '/Portfolio2025/rewards-connector.jpg',
+    imagePosition: 'object-top',
+    tags: ['BigCommerce', 'Yotpo Loyalty', 'Rebillia', 'Supabase Auth', 'PostgreSQL', 'AES-256-GCM', 'JWT', 'Vercel'],
+    category: 'bigcommerce',
+    status: 'Production Live',
+    region: '🔐 Multi-Tenant SaaS',
+    featured: true,
+    liveLabel: 'Visit Live App',
+    highlights: [
+      'Zero-theme-edit storefront embedding inside /account.php using an app-hosted iframe, postMessage bridge, and BigCommerce Script Manager',
+      'Merchant auth via Supabase Auth with per-store API tokens encrypted at rest using AES-256-GCM',
+      'Per-request storefront shopper verification via HMAC-signed BigCommerce Current Customer JWTs (iss, aud, exp, store_hash) and strict origin checks',
+      'PostgreSQL-backed idempotent transfer state machine (Idempotency-Key) with pre-flight provider validation and Yotpo HTTP 423 retry handling',
+      'Automated crediting across BigCommerce Customers v3 (store_credit_amounts) and Rebillia (charges_credits)',
+      'Production-hardened with route-scoped CSP frame-ancestors, X-Frame-Options: DENY, HSTS, AbortSignal timeouts, responsive UI, and paginated transfer/points histories'
+    ],
+    architectureSections: [
+      {
+        title: 'Store & Customer Authentication',
+        items: [
+          'Merchant dashboard authentication powered by Supabase Auth',
+          'Per-store provider API tokens encrypted at rest with AES-256-GCM',
+          'Shopper verification per request via HMAC-signed BigCommerce Current Customer JWTs (validating iss, aud, exp, store_hash) + strict origin checks'
+        ]
+      },
+      {
+        title: 'Idempotent Transfer Engine',
+        items: [
+          'PostgreSQL-backed state machine keyed by Idempotency-Key to prevent duplicate redemptions',
+          'Pre-flight provider validation before debiting loyalty points',
+          'Automated Yotpo retry handling for HTTP 423 (Locked) responses',
+          'Automated crediting to BigCommerce Customers v3 (store_credit_amounts) and Rebillia (charges_credits)'
+        ]
+      },
+      {
+        title: 'Production Security & Storefront UX',
+        items: [
+          'Route-scoped CSP frame-ancestors for iframe routes and X-Frame-Options: DENY elsewhere',
+          'HSTS headers and AbortSignal timeouts on outbound provider API calls',
+          'Responsive mobile/tablet redemption UI with paginated transfer and points histories'
+        ]
+      }
+    ],
+    links: {
+      github: 'https://github.com/AdarshRG',
+      live: 'https://toby-yotpo-api.vercel.app/'
+    }
+  },
   // 1. Let's Talk Flowers (Canada) - NEW CANADIAN CLIENT PROJECT
   {
     id: 'letstalkflowers',
@@ -293,11 +413,16 @@ type FilterCategory = 'all' | 'bigcommerce' | 'catalyst-nextjs' | 'fullstack-ai'
 export const Projects = () => {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [modalPreviewMode, setModalPreviewMode] = useState<'screenshot' | 'architecture'>('screenshot');
 
   const filteredProjects = projectsData.filter((project) => {
     if (activeFilter === 'all') return true;
     return project.category === activeFilter;
   });
+
+  const bigcommerceCount = projectsData.filter((p) => p.category === 'bigcommerce').length;
+  const catalystNextjsCount = projectsData.filter((p) => p.category === 'catalyst-nextjs').length;
+  const fullstackAiCount = projectsData.filter((p) => p.category === 'fullstack-ai').length;
 
   return (
     <section id="projects" className="section-padding bg-slate-50 relative overflow-hidden">
@@ -365,7 +490,7 @@ export const Projects = () => {
               : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
               }`}
           >
-            ★ BigCommerce Production (6)
+            ★ BigCommerce Production ({bigcommerceCount})
           </Button>
 
           <Button
@@ -377,7 +502,7 @@ export const Projects = () => {
               : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
               }`}
           >
-            🌱 Next.js & Vercel (Nova) (2)
+            🌱 Next.js & Vercel (Nova) ({catalystNextjsCount})
           </Button>
 
           <Button
@@ -389,17 +514,13 @@ export const Projects = () => {
               : 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
               }`}
           >
-            AI & Full-Stack (2)
+            AI & Full-Stack ({fullstackAiCount})
           </Button>
         </div>
 
         {/* Projects Grid */}
         <motion.div
           layout
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={containerVariants}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           <AnimatePresence>
@@ -416,19 +537,24 @@ export const Projects = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-200/90 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group"
+                  className={`bg-white rounded-2xl overflow-hidden shadow-sm border hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col group ${project.featured ? 'border-portfolio-accent/50 ring-1 ring-portfolio-accent/20' : 'border-gray-200/90'
+                    }`}
                 >
-                  {/* Project Image & Overlay Status */}
+                  {/* Project Image / Architecture Preview & Overlay Status */}
                   <div className="relative h-56 overflow-hidden bg-gray-100">
-                    <img
-                      src={getAssetPath(project.image)}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
-                    />
+                    {project.image ? (
+                      <img
+                        src={getAssetPath(project.image)}
+                        alt={project.title}
+                        className={`w-full h-full object-cover ${project.imagePosition || 'object-center'} transition-transform duration-500 group-hover:scale-105`}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <IntegrationPreview compact />
+                    )}
 
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-950/85 via-transparent to-black/25" />
+                    <div className={`absolute inset-0 ${project.image ? 'bg-gradient-to-t from-gray-950/85 via-transparent to-black/25' : 'bg-gradient-to-t from-slate-950/90 via-transparent to-transparent'}`} />
 
                     {/* Top Status & Region Badge */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
@@ -446,6 +572,12 @@ export const Projects = () => {
                           {project.status}
                         </span>
 
+                        {project.featured && (
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/90 text-slate-950 shadow-sm">
+                            ★ Featured
+                          </span>
+                        )}
+
                         {project.region && (
                           <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-black/60 text-white backdrop-blur-md border border-white/20">
                             {project.region}
@@ -455,7 +587,10 @@ export const Projects = () => {
 
                       <button
                         type="button"
-                        onClick={() => setSelectedProject(project)}
+                        onClick={() => {
+                          setModalPreviewMode('screenshot');
+                          setSelectedProject(project);
+                        }}
                         className="p-1.5 rounded-full bg-black/50 hover:bg-black/80 text-white backdrop-blur-md transition-colors shrink-0"
                         title="View Project Details"
                         aria-label="View project details"
@@ -475,9 +610,21 @@ export const Projects = () => {
                   {/* Card Content Body */}
                   <div className="p-5 flex-grow flex flex-col justify-between">
                     <div>
-                      <p className="text-gray-600 text-xs md:text-sm mb-4 leading-relaxed line-clamp-3">
+                      <p className="text-gray-600 text-xs md:text-sm mb-3 leading-relaxed line-clamp-3">
                         {project.description}
                       </p>
+
+                      {project.featured && project.links.live && project.links.live !== '#' && (
+                        <a
+                          href={project.links.live}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-portfolio-accent hover:underline mb-3 break-all"
+                        >
+                          <ExternalLink size={11} className="shrink-0" />
+                          <span>{project.links.live}</span>
+                        </a>
+                      )}
 
                       {/* Tech Tags */}
                       <div className="flex flex-wrap gap-1.5 mb-5">
@@ -496,7 +643,10 @@ export const Projects = () => {
                     <div className="pt-3 border-t border-gray-100 flex items-center justify-between">
                       <button
                         type="button"
-                        onClick={() => setSelectedProject(project)}
+                        onClick={() => {
+                          setModalPreviewMode('screenshot');
+                          setSelectedProject(project);
+                        }}
                         className="text-xs font-semibold text-portfolio-accent hover:text-portfolio-primary transition-colors flex items-center gap-1"
                       >
                         <span>Case Details</span>
@@ -521,7 +671,7 @@ export const Projects = () => {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center text-xs font-medium text-gray-900 hover:text-portfolio-accent transition-colors gap-1 bg-gray-100 hover:bg-portfolio-accent/10 px-2.5 py-1 rounded-md"
-                            title="Visit Live Store"
+                            title={project.liveLabel || 'Visit Live Store'}
                           >
                             <span>Live</span>
                             <ExternalLink size={13} />
@@ -593,13 +743,44 @@ export const Projects = () => {
             </DialogHeader>
 
             <div className="space-y-5 pt-3">
-              {/* Modal Image */}
-              <div className="rounded-xl overflow-hidden h-60 bg-gray-100 border border-gray-200">
-                <img
-                  src={getAssetPath(selectedProject.image)}
-                  alt={selectedProject.title}
-                  className="w-full h-full object-cover"
-                />
+              {/* Modal Image or Architecture Diagram (with toggle when both exist) */}
+              {selectedProject.image && selectedProject.architectureSections && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setModalPreviewMode('screenshot')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                      modalPreviewMode === 'screenshot'
+                        ? 'bg-portfolio-accent text-white border-portfolio-accent'
+                        : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                    }`}
+                  >
+                    App Screenshot
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalPreviewMode('architecture')}
+                    className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                      modalPreviewMode === 'architecture'
+                        ? 'bg-portfolio-accent text-white border-portfolio-accent'
+                        : 'bg-white text-gray-700 border-gray-200 hover:bg-gray-50'
+                    }`}
+                  >
+                    Architecture Flow
+                  </button>
+                </div>
+              )}
+
+              <div className="rounded-xl overflow-hidden h-64 bg-slate-50 border border-gray-200">
+                {selectedProject.image && (!selectedProject.architectureSections || modalPreviewMode === 'screenshot') ? (
+                  <img
+                    src={getAssetPath(selectedProject.image)}
+                    alt={selectedProject.title}
+                    className={`w-full h-full ${selectedProject.architectureSections ? 'object-contain bg-slate-50' : 'object-cover'}`}
+                  />
+                ) : (
+                  <IntegrationPreview />
+                )}
               </div>
 
               {/* Detailed Narrative */}
@@ -611,6 +792,30 @@ export const Projects = () => {
                   {selectedProject.longDescription || selectedProject.description}
                 </p>
               </div>
+
+              {/* Architecture Breakdown (for deep technical projects) */}
+              {selectedProject.architectureSections && (
+                <div>
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+                    Architecture & Security Breakdown
+                  </h4>
+                  <div className="grid gap-3">
+                    {selectedProject.architectureSections.map((section, sIdx) => (
+                      <div key={sIdx} className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+                        <h5 className="text-xs font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+                          <ShieldCheck className="w-3.5 h-3.5 text-portfolio-accent shrink-0" />
+                          {section.title}
+                        </h5>
+                        <ul className="space-y-1 text-xs text-slate-700 list-disc list-inside">
+                          {section.items.map((item, iIdx) => (
+                            <li key={iIdx}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Key Highlights */}
               {selectedProject.highlights && (
@@ -662,7 +867,7 @@ export const Projects = () => {
                     rel="noopener noreferrer"
                     className="px-5 py-2 rounded-lg bg-portfolio-accent hover:bg-portfolio-primary text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
                   >
-                    <span>Visit Live Store</span>
+                    <span>{selectedProject.liveLabel || 'Visit Live Store'}</span>
                     <ExternalLink size={14} />
                   </a>
                 )}

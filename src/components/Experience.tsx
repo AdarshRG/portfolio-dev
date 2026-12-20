@@ -29,9 +29,11 @@ const experiences: ExperienceItem[] = [
       'Customized BigCommerce storefronts using Stencil framework and Handlebars templating',
       'Enhanced SEO, site structure, and Core Web Vitals to elevate conversion rates',
       'Integrated GraphQL Storefront APIs for dynamic product catalog queries and UI filtering',
+      'Built Rewards Connector, a multi-tenant BigCommerce × Yotpo Loyalty & Rebillia integration using an app-hosted /account.php iframe (Script Manager + postMessage, zero Stencil edits)',
+      'Implemented AES-256-GCM token encryption, Supabase Auth, HMAC-signed Current Customer JWT verification, PostgreSQL idempotent transfers (Idempotency-Key + HTTP 423 retries), and route-scoped CSP/HSTS headers',
       'Actively exploring BigCommerce Catalyst headless architecture and Next.js cloud workflows'
     ],
-    skills: ['BigCommerce Stencil', 'Handlebars.js', 'JavaScript (ES6+)', 'TypeScript', 'Storefront GraphQL', 'International Client Delivery', 'SEO & Core Web Vitals', 'Catalyst (Exploration)']
+    skills: ['BigCommerce Stencil', 'Handlebars.js', 'JavaScript (ES6+)', 'TypeScript', 'Storefront GraphQL', 'Yotpo & Rebillia APIs', 'Supabase / PostgreSQL', 'JWT & AES-256-GCM', 'International Client Delivery', 'SEO & Core Web Vitals', 'Catalyst (Exploration)']
   },
   {
     title: 'Intern',

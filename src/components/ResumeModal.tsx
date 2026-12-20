@@ -65,7 +65,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
                   <Mail className="w-3.5 h-3.5 text-portfolio-accent" /> rg.adarsh1@gmail.com
                 </span>
                 <span className="flex items-center gap-1">
-                  <Phone className="w-3.5 h-3.5 text-portfolio-accent" /> +91 8547855799
+                  <Phone className="w-3.5 h-3.5 text-portfolio-accent" /> +91 8848141147 (Call)
+                </span>
+                <span className="flex items-center gap-1">
+                  <a href="https://wa.me/918547855799" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-700 hover:underline">
+                    +91 8547855799 (WhatsApp)
+                  </a>
                 </span>
               </div>
             </div>
@@ -99,7 +104,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
               <Sparkles className="w-3.5 h-3.5 text-portfolio-accent" /> Professional Summary
             </h4>
             <p className="text-gray-700 bg-gray-50 p-3.5 rounded-lg border border-gray-100">
-              Front-End & E-Commerce Web Engineer with <strong>4 years of production experience</strong> delivering high-conversion BigCommerce Stencil storefronts for international retail brands across <strong>Canada (Let's Talk Flowers), Australia (Tobys Estate, Toolmart, Medcart), and the USA (Equivont)</strong>. Expert in custom theme architecture, Storefront GraphQL APIs, and regional e-commerce workflows (currencies, taxes, local delivery pickers). Actively expanding future-proof engineering depth through intensive coursework in <strong>BigCommerce Catalyst</strong>, <strong>Next.js 14+ on Vercel (Nova E-Commerce)</strong>, <strong>AI-assisted rapid prototyping ("vibe coding")</strong>, and <strong>AWS cloud fundamentals</strong>.
+              Front-End & E-Commerce Web Engineer with <strong>4 years of production experience</strong> delivering high-conversion BigCommerce Stencil storefronts for international retail brands across <strong>Canada (Let's Talk Flowers), Australia (Tobys Estate, Toolmart, Medcart), and the USA (Equivont)</strong>. Experienced building secure multi-tenant integrations (<strong>Rewards Connector</strong>: BigCommerce × Yotpo Loyalty & Rebillia using Supabase Auth, PostgreSQL idempotency, AES-256-GCM encryption, and HMAC JWT verification). Certified in <strong>AI engineering & workflows (Anthropic Claude Code & AI Fluency, OpenAI Agents & Workflows, Microsoft Foundry)</strong> while expanding in <strong>BigCommerce Catalyst</strong>, <strong>Next.js 14+ on Vercel</strong>, and AWS fundamentals.
             </p>
           </div>
 
@@ -115,15 +120,18 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    'BigCommerce Stencil', 
-                    'Handlebars.js', 
-                    'JavaScript (ES6+)', 
-                    'TypeScript', 
-                    'Storefront GraphQL', 
-                    'International Multi-Currency/Tax', 
-                    'Technical SEO & Core Web Vitals', 
-                    'Responsive UI Design', 
-                    'Cross-Browser QA', 
+                    'BigCommerce Stencil',
+                    'Handlebars.js',
+                    'JavaScript (ES6+)',
+                    'TypeScript',
+                    'Storefront GraphQL',
+                    'BigCommerce Customers v3 API',
+                    'Script Manager & iframe Apps',
+                    'Yotpo Loyalty & Rebillia',
+                    'International Multi-Currency/Tax',
+                    'Technical SEO & Core Web Vitals',
+                    'Responsive UI Design',
+                    'Cross-Browser QA',
                     'Custom Checkout Integrations'
                   ].map((skill) => (
                     <Badge key={skill} variant="secondary" className="bg-white text-gray-800 text-[11px] font-medium border">
@@ -156,15 +164,18 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
 
               <div className="bg-indigo-50/60 p-3 rounded-lg border border-indigo-100">
                 <span className="text-xs font-bold text-indigo-700 block mb-1.5">
-                  ⚡ AI-Augmented Workflows & Integrations
+                  ⚡ AI Engineering, Agents & Certified Workflows (2026)
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {[
-                    'AI-Assisted Dev Tools', 
-                    'Vibe Coding & Rapid Prototyping', 
-                    'Prompt Engineering', 
-                    'LLM API Integration', 
-                    'AI Product Recommendations (Concepts)', 
+                    'Claude Code (Anthropic)',
+                    'AI Fluency (Anthropic)',
+                    'Agents & Workflows (OpenAI)',
+                    'Microsoft Foundry GenAI',
+                    'AI-Assisted Dev Tools',
+                    'Vibe Coding & Rapid Prototyping',
+                    'Prompt Engineering',
+                    'LLM API Integration',
                     'GitHub Copilot'
                   ].map((skill) => (
                     <Badge key={skill} variant="secondary" className="bg-white text-indigo-900 text-[11px] font-medium border border-indigo-200">
@@ -174,7 +185,29 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
                 </div>
               </div>
 
-              <div className="bg-gray-50 p-3 rounded-lg border border-gray-200">
+              <div className="bg-emerald-50/60 p-3 rounded-lg border border-emerald-100">
+                <span className="text-xs font-bold text-emerald-800 block mb-1.5">
+                  🛡️ Integration Architecture, Auth & Security
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    'Supabase Auth',
+                    'PostgreSQL State Machines',
+                    'Idempotency-Key Transfers',
+                    'AES-256-GCM Encryption',
+                    'HMAC JWT Verification',
+                    'CSP frame-ancestors & HSTS',
+                    'X-Frame-Options: DENY',
+                    'HTTP 423 Retry & AbortSignal'
+                  ].map((skill) => (
+                    <Badge key={skill} variant="secondary" className="bg-white text-emerald-900 text-[11px] font-medium border border-emerald-200">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-gray-50 p-3 rounded-lg border border-gray-200 md:col-span-2">
                 <span className="text-xs font-bold text-gray-800 block mb-1.5">
                   Full-Stack MERN & Developer Environment
                 </span>
@@ -207,6 +240,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
                   <li>Customized high-volume Australian storefronts (Tobys Estate Australia, Toolmart, Medcart) using Stencil framework and Handlebars.</li>
                   <li>Integrated GraphQL Storefront APIs for dynamic product catalog queries and interactive UI filtering.</li>
                   <li>Enhanced SEO, page speed, structured data, and Core Web Vitals to elevate conversion rates.</li>
+                  <li>Engineered Rewards Connector (multi-tenant BigCommerce × Yotpo Loyalty & Rebillia app) with Supabase Auth, AES-256-GCM encryption, HMAC Current Customer JWT checks, PostgreSQL idempotent transfers, and hardened CSP/HSTS headers.</li>
                 </ul>
               </div>
 
@@ -242,6 +276,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
               <Award className="w-3.5 h-3.5 text-portfolio-accent" /> Key Production & Cloud Projects
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              <div className="p-2.5 rounded border border-purple-300 bg-purple-50/70 md:col-span-2">
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <span className="font-bold text-portfolio-primary">BigCommerce × Yotpo Loyalty & Credit App (Production SaaS)</span>
+                  <a href="https://toby-yotpo-api.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-[11px] font-medium text-portfolio-accent hover:underline">
+                    https://toby-yotpo-api.vercel.app/
+                  </a>
+                </div>
+                <p className="text-gray-700 mt-0.5">Multi-tenant integration linking Yotpo Loyalty, BigCommerce Store Credit v3, and Rebillia via an app-hosted iframe in /account.php (zero Stencil edits). Built with Supabase Auth, AES-256-GCM token encryption, HMAC Current Customer JWT checks, PostgreSQL idempotent state machine (Idempotency-Key + HTTP 423 retries), and hardened CSP/HSTS/AbortSignal security.</p>
+              </div>
               <div className="p-2.5 rounded border border-gray-200 bg-gray-50/70">
                 <div className="font-bold text-gray-900">Let's Talk Flowers (🇨🇦 Canada)</div>
                 <p className="text-gray-600">Canadian retail florist & gift e-commerce on BigCommerce Stencil with bespoke delivery date scheduler & Canadian checkout rules.</p>
@@ -276,6 +319,18 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
                 </li>
                 <li>
                   <strong>BigCommerce Catalyst & Next.js Headless</strong> — Coursework
+                </li>
+                <li>
+                  <strong>Claude Academy: Claude Code in action</strong> — Anthropic (Dec 2026, ID: 18c789f6893c56db76fcea96d6e48704)
+                </li>
+                <li>
+                  <strong>Claude Academy: AI Fluency: Framework and foundations</strong> — Anthropic (Dec 2026, ID: 13ca34dbb0916011adb0a43e90c7304c)
+                </li>
+                <li>
+                  <strong>Agents and Workflows</strong> — OpenAI (Dec 2026)
+                </li>
+                <li>
+                  <strong>Develop a generative AI chat app with Microsoft Foundry</strong> — Microsoft (Nov 2026)
                 </li>
               </ul>
             </div>

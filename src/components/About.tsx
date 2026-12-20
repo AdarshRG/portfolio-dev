@@ -1,13 +1,13 @@
 import { motion } from 'framer-motion';
-import { 
-  Code2, 
-  Layers, 
-  Bot, 
-  GraduationCap, 
-  Heart, 
-  Sparkles, 
-  CheckCircle2, 
-  MapPin, 
+import {
+  Code2,
+  Layers,
+  Bot,
+  GraduationCap,
+  Heart,
+  Sparkles,
+  CheckCircle2,
+  MapPin,
   Award,
   Zap,
   Globe2,
@@ -95,14 +95,14 @@ export const About = () => {
 
             <div className="space-y-4 text-gray-700 leading-relaxed text-sm md:text-base">
               <p>
-                I'm a <strong>Front-End Web Developer with 4 years of expertise in BigCommerce and the MERN stack</strong>. 
-                My journey in web development has equipped me with a strong foundation in creating 
+                I'm a <strong>Front-End Web Developer with 4 years of expertise in BigCommerce and the MERN stack</strong>.
+                My journey in web development has equipped me with a strong foundation in creating
                 responsive, user-focused websites and e-commerce solutions.
               </p>
               <p>
-                Based in Trivandrum, Kerala, I'm passionate about combining technical innovation with 
-                creative problem-solving to deliver exceptional digital experiences. I constantly 
-                strive to stay updated with the latest web technologies and best practices to ensure 
+                Based in Trivandrum, Kerala, I'm passionate about combining technical innovation with
+                creative problem-solving to deliver exceptional digital experiences. I constantly
+                strive to stay updated with the latest web technologies and best practices to ensure
                 my work meets modern standards.
               </p>
 
@@ -124,7 +124,7 @@ export const About = () => {
                   <span>Future-Proof Skill Progression (Developing & Coursework)</span>
                 </div>
                 <p className="text-gray-700 text-xs md:text-sm leading-relaxed">
-                  While my primary day-to-day mastery is <strong>BigCommerce Stencil themes and e-commerce engineering</strong>, I am actively expanding into <strong>BigCommerce Catalyst</strong>, <strong>Next.js 14+ on Vercel (our Nova E-Commerce deployment)</strong>, and <strong>AI-assisted development (vibe coding, prompt engineering, and LLM API integrations)</strong>, alongside AWS cloud fundamentals.
+                  While my primary day-to-day mastery is <strong>BigCommerce Stencil themes and e-commerce engineering</strong>, I have expanded into <strong>secure multi-tenant SaaS integrations</strong> (shipping <a href="https://toby-yotpo-api.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-portfolio-primary font-semibold underline">Rewards Connector</a> with Supabase Auth, PostgreSQL idempotency, AES-256-GCM encryption, and HMAC JWT verification) and earned <strong>2026 AI certifications from Anthropic, OpenAI, and Microsoft</strong> covering Claude Code, AI agents & workflows, and Microsoft Foundry — alongside ongoing coursework in <strong>BigCommerce Catalyst</strong>, <strong>Next.js 14+ on Vercel</strong>, and AWS fundamentals.
                 </p>
               </div>
             </div>
@@ -146,6 +146,14 @@ export const About = () => {
               <div className="flex items-center gap-2 text-xs md:text-sm text-gray-700">
                 <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span>Next.js, Vercel & AI Tooling (Developing)</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs md:text-sm text-gray-700">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>Multi-Tenant Auth, AES-256-GCM & Secure APIs</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs md:text-sm text-gray-700">
+                <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span>AI Certified (Anthropic, OpenAI & Microsoft)</span>
               </div>
             </div>
           </motion.div>
@@ -239,9 +247,9 @@ export const About = () => {
                   'Cue Sports',
                   'Team Sports'
                 ].map((interest) => (
-                  <Badge 
-                    key={interest} 
-                    variant="secondary" 
+                  <Badge
+                    key={interest}
+                    variant="secondary"
                     className="bg-gray-100 hover:bg-portfolio-accent/15 hover:text-portfolio-primary text-gray-700 text-xs font-medium py-1 px-3 transition-colors"
                   >
                     {interest}
@@ -260,7 +268,7 @@ export const About = () => {
           variants={containerVariants}
           className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
         >
-          <motion.div 
+          <motion.div
             variants={itemVariants}
             className="p-5 rounded-xl bg-white border border-gray-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-purple-300 hover:shadow-md"
           >
@@ -273,7 +281,7 @@ export const About = () => {
             </p>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={itemVariants}
             className="p-5 rounded-xl bg-white border border-gray-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
           >
@@ -286,7 +294,7 @@ export const About = () => {
             </p>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={itemVariants}
             className="p-5 rounded-xl bg-white border border-gray-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md"
           >
@@ -299,16 +307,16 @@ export const About = () => {
             </p>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             variants={itemVariants}
             className="p-5 rounded-xl bg-white border border-gray-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-md"
           >
             <div className="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold mb-3">
               04
             </div>
-            <h4 className="font-bold text-gray-900 text-base mb-1.5">AI-Augmented Velocity</h4>
+            <h4 className="font-bold text-gray-900 text-base mb-1.5">AI & Agentic Workflows</h4>
             <p className="text-xs text-gray-600 leading-relaxed">
-              Vibe coding practitioner using AI prompt engineering and LLM tools to prototype, test, and ship components with high speed.
+              Certified by Anthropic (Claude Code, AI Fluency), OpenAI (Agents & Workflows), and Microsoft (Foundry GenAI) for faster, smarter delivery.
             </p>
           </motion.div>
         </motion.div>
