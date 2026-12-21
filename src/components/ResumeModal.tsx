@@ -332,6 +332,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
                 <li>
                   <strong>Develop a generative AI chat app with Microsoft Foundry</strong> — Microsoft (Nov 2026)
                 </li>
+                <li>
+                  <strong>One Million Prompters (Prompt Engineering)</strong> — Dubai Future Foundation / Dubai Centre for Artificial Intelligence
+                </li>
               </ul>
             </div>
 

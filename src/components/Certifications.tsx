@@ -10,6 +10,7 @@ import {
   Copy,
   Check,
   BadgeCheck,
+  ExternalLink,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { getAssetPath } from '@/lib/utils';
@@ -26,6 +27,8 @@ interface CertItem {
   title: string;
   issuer: string;
   image?: string;
+  imageFit?: 'cover' | 'contain';
+  pdfUrl?: string;
   description: string;
   skills: string[];
   isPrimary?: boolean;
@@ -74,6 +77,24 @@ const certificationsData: CertItem[] = [
       'Node.js',
       'RESTful API Design',
       'State Management',
+    ],
+    isPrimary: false,
+  },
+  {
+    id: 'one-million-prompters',
+    title: 'One Million Prompters — Certificate of Completion',
+    issuer: 'Dubai Future Foundation • Dubai Centre for Artificial Intelligence',
+    image: '/Portfolio2025/one-million-prompters.jpg',
+    imageFit: 'contain',
+    pdfUrl: '/Portfolio2025/one-million-prompters.pdf',
+    description:
+      'Completed the One Million Prompters initiative launched by His Highness Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai. Focused on developing practical prompt engineering skills for AI systems in alignment with the Dubai Universal Blueprint for Artificial Intelligence.',
+    skills: [
+      'Prompt Engineering',
+      'AI Systems',
+      'Structured Prompting',
+      'Generative AI',
+      'Future-Ready AI Workforce',
     ],
     isPrimary: false,
   },
@@ -246,7 +267,7 @@ const Certifications = () => {
                       <img
                         src={getAssetPath(cert.image)}
                         alt={cert.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+                        className={`w-full h-full ${cert.imageFit === 'contain' ? 'object-contain bg-white p-1' : 'object-cover'} transition-transform duration-500 group-hover/img:scale-105`}
                         loading="lazy"
                       />
                       {/* Hover Zoom Overlay */}
@@ -290,6 +311,20 @@ const Certifications = () => {
                         </Badge>
                       ))}
                     </div>
+
+                    {cert.pdfUrl && (
+                      <div className="mt-4">
+                        <a
+                          href={getAssetPath(cert.pdfUrl)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-portfolio-accent/30 bg-portfolio-accent/5 text-portfolio-primary hover:bg-portfolio-accent/15 transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>View Original PDF</span>
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

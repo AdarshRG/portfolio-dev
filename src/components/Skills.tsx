@@ -413,6 +413,10 @@ export const Skills = () => {
                   <span>Earned 4 AI certifications (2026) from Anthropic (Claude Code, AI Fluency), OpenAI (Agents & Workflows), and Microsoft (Foundry GenAI)</span>
                 </div>
                 <div className="flex items-start gap-2 bg-purple-900/40 border border-purple-300/30 p-3 rounded-lg backdrop-blur-sm">
+                  <Sparkles className="w-4 h-4 text-sky-300 shrink-0 mt-0.5" />
+                  <span>Completed Dubai's One Million Prompters initiative (Dubai Future Foundation / DCAI) in prompt engineering for AI systems</span>
+                </div>
+                <div className="flex items-start gap-2 bg-purple-900/40 border border-purple-300/30 p-3 rounded-lg backdrop-blur-sm">
                   <Sparkles className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
                   <span>Practicing AI-assisted development ("vibe coding"), prompt workflows & AWS cloud basics</span>
                 </div>
