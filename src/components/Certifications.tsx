@@ -50,7 +50,7 @@ const certificationsData: CertItem[] = [
     id: 'bigcommerce-cert',
     title: 'Full Stack B-commerce Developer',
     issuer: 'BigCommerce Accredited Certification',
-    image: '/Portfolio2025/Bigdev.jpg',
+    image: '/portfolio-dev/Bigdev.jpg',
     description:
       'Certified as a Full Stack B-commerce Developer, demonstrating proficiency in building and deploying end-to-end e-commerce solutions. This certification covers both front-end and back-end technologies, including modern JavaScript frameworks, server-side logic, database management, and API integration.',
     skills: [
@@ -67,7 +67,7 @@ const certificationsData: CertItem[] = [
     id: 'mern-cert',
     title: 'MERN Stack Crash Course',
     issuer: 'Luminar Technolab',
-    image: '/Portfolio2025/mern.png',
+    image: '/portfolio-dev/mern.png',
     description:
       'Completed a comprehensive crash course on the MERN stack, covering MongoDB, Express.js, React, and Node.js. This course provided hands-on experience in building full-stack web applications, from creating RESTful APIs to developing dynamic user interfaces.',
     skills: [
@@ -84,9 +84,9 @@ const certificationsData: CertItem[] = [
     id: 'one-million-prompters',
     title: 'One Million Prompters — Certificate of Completion',
     issuer: 'Dubai Future Foundation • Dubai Centre for Artificial Intelligence',
-    image: '/Portfolio2025/one-million-prompters.jpg',
+    image: '/portfolio-dev/one-million-prompters.jpg',
     imageFit: 'contain',
-    pdfUrl: '/Portfolio2025/one-million-prompters.pdf',
+    pdfUrl: '/portfolio-dev/one-million-prompters.pdf',
     description:
       'Completed the One Million Prompters initiative launched by His Highness Sheikh Hamdan bin Mohammed bin Rashid Al Maktoum, Crown Prince of Dubai. Focused on developing practical prompt engineering skills for AI systems in alignment with the Dubai Universal Blueprint for Artificial Intelligence.',
     skills: [

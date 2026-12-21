@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The development server uses the `/Portfolio2025/` base path configured for GitHub Pages.
+Open the local URL printed by Vite. The development server uses the `/portfolio-dev/` base path configured for GitHub Pages.
 
 ## Build and deploy
 

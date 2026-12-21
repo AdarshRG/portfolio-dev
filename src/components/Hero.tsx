@@ -275,7 +275,7 @@ export const Hero = () => {
               {/* Profile Image Container */}
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto rounded-full border-4 border-portfolio-accent/40 shadow-2xl overflow-hidden bg-gray-900 floating-image z-10">
                 <img 
-                  src={getAssetPath('/Portfolio2025/Media-profile.jpg')} 
+                  src={getAssetPath('/portfolio-dev/Media-profile.jpg')} 
                   alt="Adarsh RG" 
                   className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
                 />

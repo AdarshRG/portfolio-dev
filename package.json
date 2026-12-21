@@ -1,6 +1,6 @@
  {
   "name": "vite_react_shadcn_ts",
-  "homepage": "https://AdarshRG.github.io/Portfolio2025/",
+  "homepage": "https://AdarshRG.github.io/portfolio-dev/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist -r https://github.com/AdarshRG/Portfolio2025.git"
+    "deploy": "gh-pages -d dist -r https://github.com/AdarshRG/portfolio-dev.git"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

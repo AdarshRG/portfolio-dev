@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 /**
  * Resolves an asset path considering Vite's base URL configuration.
- * Handles absolute URLs, relative URLs, and /Portfolio2025/ prefixed paths.
+ * Handles absolute URLs, relative URLs, and /portfolio-dev/ prefixed paths.
  */
 export function getAssetPath(path: string): string {
   if (!path) return '';
@@ -18,8 +18,8 @@ export function getAssetPath(path: string): string {
   const base = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
   const clean = path.startsWith('/') ? path : `/${path}`;
 
-  if (clean.startsWith('/Portfolio2025/')) {
-    const subPath = clean.replace(/^\/Portfolio2025/, '');
+  if (clean.startsWith('/portfolio-dev/')) {
+    const subPath = clean.replace(/^\/portfolio-dev/, '');
     return `${base}${subPath}`;
   }
 
