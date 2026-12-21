@@ -9,21 +9,23 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { 
-  Printer, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  ExternalLink, 
-  Copy, 
-  Briefcase, 
-  GraduationCap, 
-  Award, 
-  Code2, 
+  Printer,
+  Download,
+  Mail,
+  Phone,
+  MapPin,
+  ExternalLink,
+  Copy,
+  Briefcase,
+  GraduationCap,
+  Award,
+  Code2,
   Sparkles,
   Globe2,
   Cloud
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { getAssetPath } from '@/lib/utils';
 
 interface ResumeModalProps {
   open: boolean;
@@ -75,7 +77,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={getAssetPath('/portfolio-dev/Adarsh_RG_Resume.pdf')}
+                download="Adarsh_RG_Resume.pdf"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition-colors"
+                title="Download ATS-Friendly Resume (PDF)"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download PDF
+              </a>
               <Button
                 variant="outline"
                 size="sm"
@@ -91,7 +102,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
                 className="bg-portfolio-accent hover:bg-portfolio-primary text-white text-xs flex items-center gap-1.5"
               >
                 <Printer className="w-3.5 h-3.5" />
-                Print / Save PDF
+                Print
               </Button>
             </div>
           </div>
@@ -247,7 +258,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ open, onOpenChange }) 
               <div className="border-l-2 border-gray-300 pl-3.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-1">
                   <h5 className="font-bold text-gray-900">Intern — MEARN Stack Developer</h5>
-                  <span className="text-xs text-gray-500">December 2023 – July 2023</span>
+                  <span className="text-xs text-gray-500">December 2022 – July 2023</span>
                 </div>
                 <p className="text-xs text-gray-600 font-medium mb-1.5">Luminar Technolab, Kochi</p>
                 <ul className="list-disc list-inside space-y-1 text-xs text-gray-700">

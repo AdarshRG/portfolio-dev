@@ -39,7 +39,7 @@ const experiences: ExperienceItem[] = [
     title: 'Intern',
     company: 'Luminar Technolab, Kochi',
     location: 'Kochi, Kerala',
-    period: 'December 2023 – July 2023',
+    period: 'December 2022 – July 2023',
     description: [
       'MEARN Stack Developer',
       'Trained extensively on MongoDB, Express.js, React.js, and Node.js',
